@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="WINTER CUP 2027. Plataforma oficial de Basketball Manager.">
+<meta name="application-name" content="WINTER CUP">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="WINTER CUP">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Basketball Manager",
+  "alternateName": "WINTER CUP",
+  "url": "https://wintercup-basketball.netlify.app/"
+}
+</script>
+
+<meta name="google-site-verification" content="6bBJFh3O28oZxEOYOH7XZYbiwN6S9qvFA3LQ4KgGPMg">
+<meta name="google-site-verification" content="F_cFA-XpnkFzPWJr56wj7yGZ1uA6i8lu3DlvGUst7dc">
+
+<title>Basketball Manager | WINTER CUP</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:8px 8px 78px;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:12px;background:#151515;border-bottom:3px solid #ff7900;border-radius:12px}
+h1,h2{color:#ff7900}
+h1{font-size:24px;margin:4px}
+h2{font-size:17px}
+h3{color:#ffae58}
+section.page{background:#151515;padding:10px;margin:10px 0;border-radius:10px}
+[hidden]{display:none!important}
+.item,.jogo,.stat-card{background:#252525;padding:9px;margin:6px 0;border-radius:8px}
+.item img{width:48px;height:48px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:8px}
+small{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.dia{border-left:3px solid #ff7900;padding:7px;margin:8px 0;background:#202020}
+.dia h4{margin:4px 0;color:#ffae58}
+details{background:#202020;padding:8px;margin:6px 0;border-radius:7px}
+summary{color:#ffae58;font-weight:bold;cursor:pointer;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:center;white-space:nowrap}
+th{color:#ffae58}
+td,th{padding:7px;border-bottom:1px solid #444}
+.menu{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#171717;border-top:2px solid #ff7900;display:flex;overflow-x:auto;padding:4px 2px}
+.menu button{flex:1;min-width:70px;background:transparent;color:#bbb;font-size:10px;padding:8px 3px;margin:0;border:0}
+.menu button.ativo{color:#ff7900;background:#292929}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.stat-box{background:#303030;padding:8px;border-radius:7px;text-align:center}
+.stat-box small{display:block;margin-bottom:5px}
+.nota{color:#ffae58;font-weight:bold}
+.linha-classificacao{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.linha-classificacao span{background:#292929;padding:6px 8px;border-radius:6px;font-size:11px}
+.estado{text-align:center;padding:10px;background:#202020;border-radius:8px;margin:9px 0;font-size:14px}
+.estado-jogador{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin:5px 0}
+.estado-disponivel{background:#173d25;color:#8ee28e}
+.estado-lesionado{background:#4a2020;color:#ff9292}
+.estado-recuperacao{background:#493b16;color:#ffd36b}
+.estado-suspenso{background:#39244a;color:#d9a5ff}
+.placar{background:#202020;border:1px solid #444;border-radius:9px;padding:9px;margin:8px 0}
+.placar-topo{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.placar-equipas{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:5px;text-align:center;margin:10px 0 7px}
+.placar-equipa{font-weight:bold;font-size:12px;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+.placar-numero{font-size:25px;font-weight:bold;color:#ffae58;min-width:22px}
+.placar-separador{font-size:17px;color:#aaa}
+.estado-jogo{display:inline-block;padding:4px 7px;border-radius:20px;background:#333;color:#ffae58;font-size:10px;font-weight:bold;white-space:nowrap}
+.estado-jogo.ativo{background:#173d25;color:#8ee28e}
+.estado-jogo.finalizado{background:#333;color:#bbb}
+.evento{padding:8px;margin:6px 0;background:#292929;border-left:3px solid #ff7900;border-radius:5px;font-size:13px}
+.evento small{display:block;margin-top:4px}
+.sem-dados{text-align:center;padding:15px;color:#bbb;font-size:13px}
+button{cursor:pointer}
+@media(min-width:700px){
+body{max-width:950px;margin:auto}
+.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.placar-equipa{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>WINTER CUP</h1>
+<p>Basketball Manager | Temporada 2027</p>
+<p><small>Plataforma oficial da competição</small></p>
+</header>
+
+<div id="estado" class="estado">A ligar à base de dados...</div>
+
+<section class="page" id="inicio">
+<h2>🏆 Painel principal</h2>
+<div id="painelInicio"></div>
+</section>
+
+<section class="page" id="aoVivo" hidden>
+<h2>🔴 Jogos ao vivo</h2>
+<div id="listaAoVivo"></div>
+</section>
+
+<section class="page" id="escolas" hidden>
+<h2>🏫 Escolas participantes</h2>
+<div id="listaEscolas"></div>
+</section>
+
+<section class="page" id="jogadores" hidden>
+<h2>🏀 Jogadores</h2>
+<div id="listaJogadores"></div>
+</section>
+
+<section class="page" id="torneio" hidden>
+<h2>🎯 Distribuição dos potes</h2>
+<div id="listaPotes"></div>
+<hr>
+<h2>⚔️ Confrontos</h2>
+<div id="listaConfrontos"></div>
+<hr>
+<h2>📅 Calendário oficial</h2>
+<div id="calendario"></div>
+</section>
+
+<section class="page" id="resultadosPagina" hidden>
+<h2>🏀 Resultados oficiais</h2>
+<div id="listaResultados"></div>
+</section>
+
+<section class="page" id="estatisticasPagina" hidden>
+<h2>📊 Estatísticas dos jogadores</h2>
+<div id="rankingJogadores"></div>
+<hr>
+<h2>👤 Perfil individual</h2>
+<select id="perfilJogador" onchange="mostrarPerfilJogador()">
+<option value="">Escolher jogador</option>
+</select>
+<div id="historicoJogador"></div>
+</section>
+
+<section class="page" id="classificacaoPagina" hidden>
+<h2>🏆 Classificação geral</h2>
+<div id="classificacao"></div>
+</section>
+
+<nav class="menu">
+<button class="ativo" onclick="abrirPagina('inicio',this)">🏠<br>Início</button>
+<button onclick="abrirPagina('aoVivo',this)">🔴<br>Ao vivo</button>
+<button onclick="abrirPagina('escolas',this)">🏫<br>Escolas</button>
+<button onclick="abrirPagina('jogadores',this)">🏀<br>Jogadores</button>
+<button onclick="abrirPagina('torneio',this)">⚔️<br>Torneio</button>
+<button onclick="abrirPagina('resultadosPagina',this)">📋<br>Resultados</button>
+<button onclick="abrirPagina('estatisticasPagina',this)">📊<br>Estatísticas</button>
+<button onclick="abrirPagina('classificacaoPagina',this)">🏆<br>Tabela</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://sgiznuafzeboeebhlgjf.supabase.co";
+const SUPABASE_KEY="sb_publishable_IGf2bOAxGUsJmlU5XgIBCA_RziPmmGJ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+let escolas=[],jogadores=[],potes=[],jogos=[],resultados=[],estatisticas=[];
+let configuracoes=null,placaresAoVivo=[],eventosPontos=[],canalTempoReal=null;
+let carregamentoEmCurso=false;
+
+function escapar(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function estadoJogador(j){
+let estados={
+"Disponível":["✅ Disponível","estado-disponivel"],
+"Lesionado":["❌ Lesionado","estado-lesionado"],
+"Em recuperação":["♻️ Em recuperação","estado-recuperacao"],
+"Suspenso":["⛔ Suspenso","estado-suspenso"]
+};
+let estado=estados[String(j.status_jogador||"Disponível")]||estados["Disponível"];
+return `<span class="estado-jogador ${estado[1]}">${estado[0]}</span>`;
+}
+
+function abrirPagina(id,botao){
+document.querySelectorAll(".page").forEach(p=>p.hidden=true);
+$(id).hidden=false;
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("ativo"));
+botao.classList.add("ativo");
+if(id==="classificacaoPagina")mostrarClassificacao();
+if(id==="estatisticasPagina"){mostrarRankingJogadores();mostrarPerfilJogador();}
+if(id==="aoVivo")mostrarAoVivo();
+}
+
+function nomeEscola(id){return escolas.find(e=>e.id===id)?.name||"Escola desconhecida";}
+function nomeJogador(id){return jogadores.find(j=>j.id===id)?.name||"Jogador desconhecido";}
+function nomeJogo(j){return nomeEscola(j.school_a_id)+" VS "+nomeEscola(j.school_b_id);}
+function obterResultado(id){return resultados.find(r=>r.match_id===id);}
+function obterPlacarAoVivo(id){return placaresAoVivo.find(p=>p.match_id===id);}
+function pontosJogador(s){return Number(s.p2c||0)*2+Number(s.p3c||0)*3+Number(s.llc||0);}
+
+function calcularNota(s){
+let tentativas=Number(s.p2t||0)+Number(s.p3t||0)+Number(s.llt||0);
+let convertidos=Number(s.p2c||0)+Number(s.p3c||0)+Number(s.llc||0);
+let eficacia=tentativas?convertidos/tentativas:0.5;
+let ressaltos=Number(s.ro||0)+Number(s.rd||0);
+let nota=5+pontosJogador(s)*.07+ressaltos*.12+Number(s.ast||0)*.16+Number(s.stl||0)*.28+Number(s.blk||0)*.24-Number(s.turnovers||0)*.28-Number(s.personal_fouls||0)*.10+(eficacia-.5)*1.5;
+return Math.max(0,Math.min(10,nota));
+}
+
+async function carregarDados(){
+if(carregamentoEmCurso)return;
+carregamentoEmCurso=true;
+$("estado").textContent="A carregar os dados oficiais...";
+try{
+const consultas=await Promise.all([
+db.from("schools").select("*").order("name"),
+db.from("players").select("*").order("name"),
+db.from("pots").select("*").order("pot_number"),
+db.from("matches").select("*").order("jornada").order("dia").order("ordem"),
+db.from("match_results").select("*"),
+db.from("player_stats").select("*"),
+db.from("competition_settings").select("*"),
+db.from("live_scores").select("*"),
+db.from("scoring_events").select("*").order("created_at",{ascending:false})
+]);
+for(let r of consultas){if(r.error)throw r.error;}
+escolas=consultas[0].data||[];
+jogadores=consultas[1].data||[];
+potes=consultas[2].data||[];
+jogos=consultas[3].data||[];
+resultados=consultas[4].data||[];
+estatisticas=consultas[5].data||[];
+configuracoes=consultas[6].data?.[0]||null;
+placaresAoVivo=consultas[7].data||[];
+eventosPontos=consultas[8].data||[];
+mostrarTudo();
+$("estado").textContent="Ligação concluída. Dados oficiais atualizados.";
+$("estado").style.color="#8ee28e";
+if(!canalTempoReal)ativarTempoReal();
+}catch(erro){
+console.error(erro);
+$("estado").textContent="Não foi possível carregar os dados. Verifica a ligação e as permissões da base de dados.";
+$("estado").style.color="#ff7777";
+}finally{carregamentoEmCurso=false;}
+}
+
+function mostrarTudo(){
+mostrarInicio();mostrarAoVivo();mostrarEscolas();mostrarJogadores();
+mostrarPotes();mostrarConfrontos();mostrarCalendario();
+mostrarResultados();mostrarClassificacao();atualizarPerfil();mostrarRankingJogadores();
+}
+
+function ativarTempoReal(){
+canalTempoReal=db.channel("wintercup-publico-tempo-real")
+.on("postgres_changes",{event:"*",schema:"public",table:"live_scores"},()=>carregarDados())
+.on("postgres_changes",{event:"*",schema:"public",table:"scoring_events"},()=>carregarDados())
+.on("postgres_changes",{event:"*",schema:"public",table:"match_results"},()=>carregarDados())
+.on("postgres_changes",{event:"*",schema:"public",table:"player_stats"},()=>carregarDados())
+.on("postgres_changes",{event:"*",schema:"public",table:"players"},()=>carregarDados())
+.subscribe(estado=>{
+if(estado==="SUBSCRIBED")console.log("WINTER CUP: atualização em tempo real ativa.");
+if(estado==="CHANNEL_ERROR"||estado==="TIMED_OUT")console.warn("Ligação em tempo real indisponível.");
+});
+}
+
+function mostrarInicio(){
+let totalPontos=resultados.reduce((n,r)=>n+Number(r.points_a||0)+Number(r.points_b||0),0);
+let emAndamento=placaresAoVivo.filter(p=>!jogoFinalizado(p.status)).length;
+$("painelInicio").innerHTML=`
+<div class="grid">
+<div class="item"><h2>${escolas.length}/32</h2><small>Escolas inscritas</small></div>
+<div class="item"><h2>${jogadores.length}</h2><small>Jogadores inscritos</small></div>
+<div class="item"><h2>${potes.length}/32</h2><small>Escolas distribuídas nos potes</small></div>
+<div class="item"><h2>${resultados.length}/${jogos.length}</h2><small>Resultados registados</small></div>
+</div>
+<div class="item"><b>WINTER CUP 2027</b>
+<p><small>Total de jogos: ${jogos.length}</small></p>
+<p><small>Total de pontos registados: ${totalPontos}</small></p>
+<p><small>Jogos em andamento: ${emAndamento}</small></p>
+<p><small>Estatísticas individuais disponíveis para consulta.</small></p>
+</div>`;
+}
+  function jogoFinalizado(status){
+let s=String(status||"").toLowerCase();
+return s.includes("final")||s.includes("finished")||s==="concluido"||s==="concluído";
+}
+
+function jogoEmAndamento(status){
+let s=String(status||"").toLowerCase();
+return s.includes("andamento")||s==="live"||s==="in_progress"||s==="ativo"||s==="active";
+}
+
+function etiquetaEstado(status){
+if(jogoFinalizado(status))return '<span class="estado-jogo finalizado">FINALIZADO</span>';
+if(jogoEmAndamento(status))return '<span class="estado-jogo ativo">🔴 EM DIRETO</span>';
+return '<span class="estado-jogo">POR INICIAR</span>';
+}
+
+function eventosDoJogo(matchId){
+return eventosPontos.filter(e=>e.match_id===matchId).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+}
+
+function mostrarEventos(matchId){
+let lista=eventosDoJogo(matchId);
+if(!lista.length)return '<p class="sem-dados">Ainda não existem pontos registados neste jogo.</p>';
+return lista.map(e=>{
+let equipa=nomeEscola(e.team_id),marcador=nomeJogador(e.scorer_player_id);
+let assistencia=e.assist_player_id?nomeJogador(e.assist_player_id):"Sem assistência";
+let pontos=Number(e.points||0);
+let hora=e.created_at?new Date(e.created_at).toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}):"";
+return `<div class="evento"><b>+${pontos} pontos</b> | ${escapar(equipa)}
+<p>🏀 Marcador: <b>${escapar(marcador)}</b></p>
+<p>🤝 Assistência: ${escapar(assistencia)}</p>
+<small>${escapar(hora)}</small></div>`;
+}).join("");
+}
+
+function mostrarAoVivo(){
+let area=$("listaAoVivo");
+let lista=[...placaresAoVivo].sort((a,b)=>{
+let ja=jogos.find(j=>j.match_id===a.match_id),jb=jogos.find(j=>j.match_id===b.match_id);
+return Number(ja?.jornada||0)-Number(jb?.jornada||0);
+});
+if(!lista.length){
+area.innerHTML=`<div class="sem-dados"><h3>🏀 Nenhum jogo iniciado</h3>
+<p>Quando a mesa técnica iniciar uma partida, o marcador aparecerá aqui automaticamente.</p></div>`;
+return;
+}
+area.innerHTML=lista.map(p=>{
+let j=jogos.find(x=>x.match_id===p.match_id);
+if(!j)return "";
+let final=jogoFinalizado(p.status);
+let pontosA=Number(p.points_a||0),pontosB=Number(p.points_b||0);
+let resultadoFinal=obterResultado(p.match_id);
+if(final&&resultadoFinal){pontosA=Number(resultadoFinal.points_a);pontosB=Number(resultadoFinal.points_b);}
+return `<div class="placar">
+<div class="placar-topo"><b>JORNADA ${j.jornada} | DIA ${j.dia}</b>${etiquetaEstado(p.status)}</div>
+<div class="placar-equipas">
+<div class="placar-equipa">${escapar(nomeEscola(j.school_a_id))}</div>
+<div class="placar-numero">${pontosA}</div><div class="placar-separador">:</div>
+<div class="placar-numero">${pontosB}</div>
+<div class="placar-equipa">${escapar(nomeEscola(j.school_b_id))}</div>
+</div>
+<details><summary>🏀 Ver marcadores e assistências</summary>${mostrarEventos(p.match_id)}</details>
+</div>`;
+}).join("");
+}
+
+function mostrarEscolas(){
+$("listaEscolas").innerHTML=escolas.map(e=>{
+let total=jogadores.filter(j=>j.school_id===e.id).length;
+return `<div class="item"><b>${escapar(e.name)}</b><p><small>${total} jogadores inscritos</small></p></div>`;
+}).join("")||"<p>Não existem escolas registadas.</p>";
+}
+
+/* JOGADORES E ESTADOS */
+function mostrarJogadores(){
+$("listaJogadores").innerHTML=jogadores.map(j=>`
+<div class="item">
+${j.photo_url?`<img src="${escapar(j.photo_url)}" alt="">`:""}
+<b>${escapar(j.name)}</b>
+<p><small>${escapar(nomeEscola(j.school_id))}</small></p>
+<p><small>Nº ${escapar(j.jersey_number)} | ${escapar(j.position)}</small></p>
+${estadoJogador(j)}
+</div>`).join("")||"<p>Não existem jogadores registados.</p>";
+}
+
+function mostrarPotes(){
+let grupos=[1,2,3,4].map(n=>({numero:n,escolas:potes.filter(p=>Number(p.pot_number)===n)}));
+$("listaPotes").innerHTML=grupos.map(g=>`
+<details><summary>POTE ${g.numero} (${g.escolas.length} escolas)</summary>
+${g.escolas.map(p=>`<p>${escapar(nomeEscola(p.school_id))}</p>`).join("")}
+</details>`).join("");
+}
+
+function mostrarConfrontos(){
+let jornadas=[...new Set(jogos.map(j=>Number(j.jornada)))].sort((a,b)=>a-b);
+$("listaConfrontos").innerHTML=jornadas.map(n=>{
+let lista=jogos.filter(j=>Number(j.jornada)===n).sort((a,b)=>Number(a.dia)-Number(b.dia)||Number(a.ordem)-Number(b.ordem));
+return `<details><summary>JORNADA ${n} | ${lista.length} jogos</summary>
+${lista.map((j,i)=>`<div class="jogo">${i+1}. ${escapar(nomeJogo(j))}</div>`).join("")}
+</details>`;
+}).join("")||"<p>Os confrontos ainda não foram sorteados.</p>";
+}
+
+function dataBonita(data){
+if(!data)return "Data por definir";
+return new Date(data+"T12:00:00").toLocaleDateString("pt-PT");
+}
+
+function mostrarCalendario(){
+let jornadas=[...new Set(jogos.map(j=>Number(j.jornada)))].sort((a,b)=>a-b);
+$("calendario").innerHTML=jornadas.map(n=>{
+let lista=jogos.filter(j=>Number(j.jornada)===n).sort((a,b)=>Number(a.dia)-Number(b.dia)||Number(a.ordem)-Number(b.ordem));
+let dias=[...new Set(lista.map(j=>Number(j.dia)))].sort();
+return `<section><h2>JORNADA ${n}</h2>
+${dias.map(d=>{
+let partidas=lista.filter(j=>Number(j.dia)===d);
+let data=partidas.find(j=>j.scheduled_date)?.scheduled_date;
+return `<div class="dia"><h4>DIA ${d} | ${dataBonita(data)}</h4>
+${partidas.map(j=>`<div class="jogo">${escapar(nomeJogo(j))}</div>`).join("")}
+</div>`;
+}).join("")}</section>`;
+}).join("")||"<p>O calendário ainda não está disponível.</p>";
+}
+
+function mostrarResultados(){
+let lista=[...resultados].sort((a,b)=>{
+let ja=jogos.find(j=>j.match_id===a.match_id),jb=jogos.find(j=>j.match_id===b.match_id);
+return Number(ja?.jornada||0)-Number(jb?.jornada||0);
+});
+$("listaResultados").innerHTML=lista.map(r=>{
+let j=jogos.find(x=>x.match_id===r.match_id);
+if(!j)return "";
+let vencedor=Number(r.points_a)>Number(r.points_b)?nomeEscola(j.school_a_id):nomeEscola(j.school_b_id);
+return `<div class="item">
+<b>${escapar(nomeEscola(j.school_a_id))} ${r.points_a} - ${r.points_b} ${escapar(nomeEscola(j.school_b_id))}</b>
+<p><small>Jornada ${j.jornada} | Dia ${j.dia}</small></p>
+<p><small>Vencedor: ${escapar(vencedor)}</small></p>
+<details><summary>🏀 Ver marcadores e assistências</summary>${mostrarEventos(r.match_id)}</details>
+</div>`;
+}).join("")||"<p>Ainda não existem resultados registados.</p>";
+}
+
+function calcularTabela(){
+return escolas.map(e=>{
+let s={id:e.id,nome:e.name,j:0,v:0,d:0,pc:0,pm:0,ps:0,diff:0};
+jogos.forEach(j=>{
+let r=obterResultado(j.match_id);
+if(!r)return;
+if(j.school_a_id===e.id){
+s.j++;s.pm+=Number(r.points_a);s.ps+=Number(r.points_b);
+if(Number(r.points_a)>Number(r.points_b))s.v++;else s.d++;
+}
+if(j.school_b_id===e.id){
+s.j++;s.pm+=Number(r.points_b);s.ps+=Number(r.points_a);
+if(Number(r.points_b)>Number(r.points_a))s.v++;else s.d++;
+}
+});
+s.pc=s.v*2+s.d;s.diff=s.pm-s.ps;
+return s;
+}).sort((a,b)=>b.pc-a.pc||b.diff-a.diff||b.pm-a.pm||a.nome.localeCompare(b.nome));
+}
+
+function mostrarClassificacao(){
+let tabela=calcularTabela(),total=resultados.length;
+$("classificacao").innerHTML=`
+<div class="linha-classificacao">
+<span>🏀 Jogos: <b>${total}/${jogos.length}</b></span>
+<span>🏆 Vitória: <b>2 pontos</b></span>
+<span>📌 Derrota: <b>1 ponto</b></span>
+</div>
+<p><small>PC = pontos de classificação. PM = pontos marcados. PS = pontos sofridos.</small></p>
+<div style="overflow-x:auto"><table><thead><tr>
+<th>#</th><th>Escola</th><th>J</th><th>V</th><th>D</th><th>PC</th><th>PM</th><th>PS</th><th>Dif.</th>
+</tr></thead><tbody>
+${tabela.map((s,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${escapar(s.nome)}</td>
+<td>${s.j}</td><td>${s.v}</td><td>${s.d}</td><td><b class="nota">${s.pc}</b></td>
+<td>${s.pm}</td><td>${s.ps}</td><td>${s.diff>0?"+":""}${s.diff}</td></tr>`).join("")}
+</tbody></table></div>
+<hr><h3>🎟️ Zona de classificação | Top 16</h3>
+<p><small>Classificação provisória enquanto existirem jogos por disputar.</small></p>
+<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Escola</th><th>PC</th><th>J</th></tr></thead><tbody>
+${tabela.slice(0,16).map((s,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${escapar(s.nome)}</td><td>${s.pc}</td><td>${s.j}</td></tr>`).join("")}
+</tbody></table></div>`;
+  }
+  function resumoJogador(id){
+let registos=estatisticas.filter(s=>s.player_id===id);
+let total={p2c:0,p2t:0,p3c:0,p3t:0,llc:0,llt:0,ro:0,rd:0,ast:0,stl:0,blk:0,turnovers:0,personal_fouls:0,minutes:0};
+registos.forEach(s=>Object.keys(total).forEach(campo=>{
+total[campo]+=Number(s[campo]||0);
+}));
+let notas=registos.map(calcularNota);
+let media=notas.length?notas.reduce((a,b)=>a+b,0)/notas.length:0;
+return {total,jogos:registos.length,media};
+}
+
+function mostrarRankingJogadores(){
+let area=$("rankingJogadores");
+let ranking=jogadores.map(j=>{
+let r=resumoJogador(j.id);
+return {...j,...r,pontos:pontosJogador(r.total)};
+}).filter(j=>j.jogos>0).sort((a,b)=>b.media-a.media||b.pontos-a.pontos);
+
+if(!ranking.length){
+area.innerHTML="<p>O ranking aparecerá quando existirem estatísticas registadas.</p>";
+return;
+}
+
+area.innerHTML=`<div style="overflow-x:auto"><table><thead><tr>
+<th>#</th><th>Jogador</th><th>Escola</th><th>J</th><th>PTS</th><th>REB</th><th>AST</th><th>Nota média</th>
+</tr></thead><tbody>
+${ranking.map((j,i)=>`<tr><td>${i+1}</td>
+<td style="text-align:left">${escapar(j.name)}</td>
+<td>${escapar(nomeEscola(j.school_id))}</td><td>${j.jogos}</td>
+<td>${j.pontos}</td><td>${j.total.ro+j.total.rd}</td><td>${j.total.ast}</td>
+<td class="nota">${j.media.toFixed(1)}</td></tr>`).join("")}
+</tbody></table></div>`;
+}
+
+function atualizarPerfil(){
+let select=$("perfilJogador"),anterior=select.value;
+select.innerHTML='<option value="">Escolher jogador</option>'+
+jogadores.map(j=>`<option value="${escapar(j.id)}">${escapar(j.name)}</option>`).join("");
+if(jogadores.some(j=>j.id===anterior))select.value=anterior;
+}
+
+function mostrarPerfilJogador(){
+let id=$("perfilJogador").value,area=$("historicoJogador");
+if(!id){
+area.innerHTML="<p>Escolhe um jogador para consultar o seu histórico.</p>";
+return;
+}
+let j=jogadores.find(x=>x.id===id);
+if(!j){area.innerHTML="<p>Jogador não encontrado.</p>";return;}
+let resumo=resumoJogador(id),t=resumo.total;
+let historico=estatisticas.filter(s=>s.player_id===id);
+
+area.innerHTML=`
+<div class="stat-card">
+${j.photo_url?`<img src="${escapar(j.photo_url)}" style="width:85px;height:85px;object-fit:cover;border-radius:50%">`:""}
+<h3>${escapar(j.name)}</h3>
+${estadoJogador(j)}
+<p>${escapar(nomeEscola(j.school_id))}</p>
+<p>Nº ${escapar(j.jersey_number)} | ${escapar(j.position)}</p>
+<p>Jogos com estatísticas: <b>${resumo.jogos}</b></p>
+<p>Pontos: <b>${pontosJogador(t)}</b></p>
+<p>Ressaltos: <b>${t.ro+t.rd}</b></p>
+<p>Assistências: <b>${t.ast}</b></p>
+<p>Roubos de bola: <b>${t.stl}</b></p>
+<p>Desarmes: <b>${t.blk}</b></p>
+<p>Perdas de bola: <b>${t.turnovers}</b></p>
+<p>Nota média: <span class="nota">${resumo.media.toFixed(1)}/10</span></p>
+</div>
+<h3>Histórico de jogos</h3>
+${historico.map(s=>{
+let jogo=jogos.find(x=>x.match_id===s.match_id);
+if(!jogo)return "";
+return `<div class="item">
+<b>${escapar(nomeJogo(jogo))}</b>
+<p><small>Jornada ${jogo.jornada} | Dia ${jogo.dia}</small></p>
+<p>${pontosJogador(s)} pontos | ${Number(s.ro||0)+Number(s.rd||0)} ressaltos | ${Number(s.ast||0)} assistências</p>
+<p class="nota">Nota: ${calcularNota(s).toFixed(1)}/10</p>
+</div>`;
+}).join("")||"<p>Este jogador ainda não tem estatísticas registadas.</p>"}
+`;
+}
+
+carregarDados();
+
+/* REGISTO DA APLICAÇÃO PWA */
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>console.log("WINTER CUP: aplicação PWA preparada."))
+.catch(erro=>console.error("Erro ao registar PWA:",erro));
+});
+}
+</script>
+</body>
+</html>
