@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#080808"/>
+<circle cx="256" cy="256" r="185" fill="#ff7900"/>
+<circle cx="256" cy="256" r="155" fill="#171717" stroke="#ffae58" stroke-width="9"/>
+<path d="M101 256h310M256 101v310M145 145c75 65 147 157 222 222M367 145c-75 65-147 157-222 222" fill="none" stroke="#ff7900" stroke-width="12"/>
+<text x="256" y="465" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="42" fill="#ff7900">WINTER CUP</text>
+</svg>
